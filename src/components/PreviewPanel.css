@@ -1,0 +1,220 @@
+.preview-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(26, 42, 58, 0.06), transparent 55%),
+    repeating-linear-gradient(
+      -12deg,
+      transparent,
+      transparent 11px,
+      rgba(26, 42, 58, 0.015) 11px,
+      rgba(26, 42, 58, 0.015) 12px
+    ),
+    var(--preview-bg);
+}
+
+.preview-toolbar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 1rem;
+  background: rgba(255, 255, 255, 0.72);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+
+.preview-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.preview-export-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.btn-export {
+  flex-shrink: 0;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--ink);
+  border-radius: 0.35rem;
+  background: var(--ink);
+  color: #f4f6f8;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.btn-export:hover {
+  background: #0f1c28;
+}
+
+.btn-export:active {
+  transform: scale(0.98);
+}
+
+.preview-zoom {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.preview-zoom-btn,
+.preview-zoom-pct {
+  border: 1px solid var(--border);
+  background: var(--surface-raised);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.preview-zoom-btn {
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 0.3rem;
+  font-size: 1.05rem;
+  line-height: 1;
+  font-weight: 600;
+}
+
+.preview-zoom-pct {
+  min-width: 3.4rem;
+  height: 1.85rem;
+  padding: 0 0.45rem;
+  border-radius: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.preview-zoom-btn:hover:not(:disabled),
+.preview-zoom-pct:hover {
+  background: #e8edf2;
+  border-color: #b8c2cc;
+}
+
+.preview-zoom-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.preview-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 1.5rem 1.25rem 3rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.preview-scale-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.preview-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  width: fit-content;
+}
+
+.a4-page {
+  width: 210mm;
+  height: 297mm;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  box-shadow:
+    0 1px 2px rgba(15, 28, 40, 0.06),
+    0 12px 28px rgba(15, 28, 40, 0.12);
+  page-break-after: always;
+  break-after: page;
+}
+
+.measure-host {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  width: calc(210mm - 25.4mm - 25.4mm);
+  visibility: hidden;
+  pointer-events: none;
+  font-family: var(--font-report);
+  font-size: 14pt;
+  line-height: 1.95;
+  color: #000;
+}
+
+.header-measure-host {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  width: calc(210mm - 25.4mm - 25.4mm);
+  visibility: hidden;
+  pointer-events: none;
+  font-family: var(--font-report);
+  color: #000;
+}
+
+.ann-measure .ann-inline {
+  margin: 0 0 0.85em;
+  line-height: 1.9;
+}
+
+.ann-measure .ann-label-line {
+  line-height: 1.9;
+  margin-bottom: 0.15em;
+}
+
+.ann-measure .ann-prose-block {
+  margin: 0 0 0.55em;
+}
+
+.ann-measure .ann-inline .ann-prose {
+  display: inline;
+}
+
+.ann-measure .ann-inline .ann-prose > p:first-child {
+  display: inline;
+  margin: 0;
+}
+
+.ann-measure .ann-prose p {
+  margin: 0 0 0.55em;
+  text-align: justify;
+}
+
+.ann-measure .ann-signer {
+  margin-top: 14mm;
+  margin-bottom: 8mm;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.55em;
+  font-weight: bold;
+  line-height: 1.4;
+}
+
+.ann-measure .ann-signer-title {
+  font-size: 36pt;
+}
+
+.ann-measure .ann-signer-name {
+  font-size: 48pt;
+  letter-spacing: 0.2em;
+}
